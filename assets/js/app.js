@@ -33,6 +33,10 @@ const rails = () => {
   $('#railDeal').innerHTML = P.filter(p => p.flags.includes('deal')).map(card).join('');
   $('#railBest').innerHTML = P.filter(p => p.flags.includes('best')).map(card).join('');
   $('#railMob').innerHTML = P.filter(p => p.cat === 'mobiles').map(card).join('');
+  $('#railLap').innerHTML = P.filter(p => p.cat === 'laptops' || p.cat === 'gaming').map(card).join('');
+  $('#railAud').innerHTML = P.filter(p => p.cat === 'audio' || p.cat === 'wear').map(card).join('');
+  $('#railHome').innerHTML = P.filter(p => p.cat === 'home' || p.cat === 'tv').map(card).join('');
+  $('#railAcc').innerHTML = P.filter(p => p.price < 2000 || p.cat === 'acc').map(card).join('');
 };
 $$('.rail').forEach(r => { const w = document.createElement('div'); w.className = 'rail-w'; r.before(w); w.append(r); w.insertAdjacentHTML('beforeend', '<button class="ra l" aria-label="Scroll left"><svg class="ic"><use href="#i-left"/></svg></button><button class="ra r" aria-label="Scroll right"><svg class="ic"><use href="#i-right"/></svg></button>'); w.querySelector('.l').onclick = () => r.scrollBy({left: -r.clientWidth * .8, behavior: 'smooth'}); w.querySelector('.r').onclick = () => r.scrollBy({left: r.clientWidth * .8, behavior: 'smooth'}); });
 
