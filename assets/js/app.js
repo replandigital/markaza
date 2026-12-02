@@ -3,7 +3,7 @@
 const D = window.MK;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (id, w = 500) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const IMG = (id, w = 500) => `https://m.media-amazon.com/images/I/${id}._AC_SL${w >= 600 ? 1000 : 500}_.jpg`;
 const egp = n => 'EGP ' + Math.round(n).toLocaleString('en-US');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('mk_' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('mk_' + k, JSON.stringify(v)); } catch (e) {} }};
@@ -16,23 +16,10 @@ $$('img[data-src]').forEach(i => { i.src = IMG(i.dataset.src, 800); });
 let tt; const toast = t => { const el = $('#toast'); el.innerHTML = t; el.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('is-on'), 2400); };
 const stars = (r, n) => `<span class="rt"><svg class="ic"><use href="#i-star"/></svg><b>${r}</b><small>(${n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n})</small></span>`;
 
-/* ---------- 3D phone ---------- */
-{
-  const ph = $('#phone'), st = $('#stage'); let ry = -25, rx = 8, v = .25, drag = null, idle = 0;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const draw = () => { ph.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; const back = ((ry % 360) + 360) % 360; ph.classList.toggle('show-back', back > 90 && back < 270); };
-  const loop = () => { if (!drag && !reduce && performance.now() > idle) ry += v; draw(); requestAnimationFrame(loop); };
-  st.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, ry, rx}; st.setPointerCapture(e.pointerId); st.classList.add('grab'); });
-  st.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .6; rx = Math.max(-25, Math.min(25, drag.rx - (e.clientY - drag.y) * .3)); });
-  const end = () => { if (!drag) return; drag = null; st.classList.remove('grab'); idle = performance.now() + 1500; };
-  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-  draw(); requestAnimationFrame(loop);
-}
-
 /* ---------- slider ---------- */
 const slides = $$('.slide'); let si = 0, sTimer;
 $('#dots').innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}" data-dot="${i}"></button>`).join('');
-const go = i => { si = (i + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('is-on', k === si)); $$('[data-dot]').forEach((d, k) => d.classList.toggle('is-on', k === si)); clearTimeout(sTimer); sTimer = setTimeout(() => go(si + 1), si === 0 ? 11000 : 6000); };
+const go = i => { si = (i + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('is-on', k === si)); $$('[data-dot]').forEach((d, k) => d.classList.toggle('is-on', k === si)); clearTimeout(sTimer); sTimer = setTimeout(() => go(si + 1), 6000); };
 $('#slPrev').onclick = () => go(si - 1); $('#slNext').onclick = () => go(si + 1); go(0);
 
 /* ---------- categories ---------- */
