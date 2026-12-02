@@ -16,12 +16,6 @@ $$('img[data-src]').forEach(i => { i.src = IMG(i.dataset.src, 800); });
 let tt; const toast = t => { const el = $('#toast'); el.innerHTML = t; el.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('is-on'), 2400); };
 const stars = (r, n) => `<span class="rt"><svg class="ic"><use href="#i-star"/></svg><b>${r}</b><small>(${n >= 1000 ? (n / 1000).toFixed(1) + 'K' : n})</small></span>`;
 
-/* ---------- slider ---------- */
-const slides = $$('.slide'); let si = 0, sTimer;
-$('#dots').innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}" data-dot="${i}"></button>`).join('');
-const go = i => { si = (i + slides.length) % slides.length; slides.forEach((s, k) => s.classList.toggle('is-on', k === si)); $$('[data-dot]').forEach((d, k) => d.classList.toggle('is-on', k === si)); clearTimeout(sTimer); sTimer = setTimeout(() => go(si + 1), 6000); };
-$('#slPrev').onclick = () => go(si - 1); $('#slNext').onclick = () => go(si + 1); go(0);
-
 /* ---------- categories ---------- */
 $('#side').innerHTML = `<h4><svg class="ic"><use href="#i-menu"/></svg>All categories</h4>` + D.cats.map(([id, n]) => `<button data-cat="${id}">${n}<svg class="ic"><use href="#i-right"/></svg></button>`).join('');
 $('#cgrid').innerHTML = D.cats.map(([id, n, img]) => `<button class="cat" data-cat="${id}"><span><img src="${IMG(img, 300)}" alt="" loading="lazy"></span><b>${n}</b></button>`).join('');
@@ -148,7 +142,6 @@ document.addEventListener('click', e => {
   if (g('[data-cat]')) { e.preventDefault(); setMenu(false); return listing({cat: g('[data-cat]').dataset.cat}); }
   if (g('[data-brand]')) return listing({brand: g('[data-brand]').dataset.brand});
   if (g('[data-flag]')) return listing({flag: g('[data-flag]').dataset.flag});
-  if (g('[data-dot]')) return go(+g('[data-dot]').dataset.dot);
   const pid = g('[data-pid]'); if (pid && !g('.wbtn')) return product(pid.dataset.pid);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.pc')) product(e.target.dataset.pid); });
